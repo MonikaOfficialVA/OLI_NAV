@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel – Edit About</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+        url('olinpic.png') no-repeat center center fixed;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    color:white;
+}
+
+/* Glass Container */
+.admin-box{
+    width:750px;
+    max-width:95%;
+    background:rgba(0,0,0,0.6);
+    padding:45px;
+    border-radius:20px;
+    backdrop-filter:blur(18px);
+    box-shadow:0 0 45px rgba(0,200,255,0.6);
+    animation:fadeIn 0.8s ease-in-out;
+}
+
+.admin-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:28px;
+    text-shadow:0 0 12px #00c8ff;
+}
+
+/* Textarea */
+textarea{
+    width:100%;
+    height:220px;
+    padding:18px;
+    border-radius:12px;
+    border:1px solid #00c8ff;
+    background:rgba(0,0,0,0.4);
+    color:white;
+    font-size:15px;
+    resize:none;
+    transition:0.3s;
+}
+
+textarea:focus{
+    outline:none;
+    border-color:#00eaff;
+    box-shadow:0 0 15px #00eaff;
+}
+
+/* Button */
+button{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#2d89ef;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(45,137,239,0.6);
+}
+
+button:hover{
+    background:#1b5dab;
+    box-shadow:0 0 20px #00eaff;
+}
+
+/* Success Message */
+.success{
+    margin-top:15px;
+    text-align:center;
+    color:#00ffcc;
+    display:none;
+    padding:10px;
+    border-radius:8px;
+    box-shadow:0 0 15px rgba(0,255,200,0.4);
+}
+
+/* Links */
+.back-home{
+    margin-top:20px;
+    text-align:center;
+}
+
+.back-home a{
+    display:inline-block;
+    margin:8px;
+    padding:10px 20px;
+    border-radius:8px;
+    background:#2d89ef;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.back-home a:hover{
+    background:#1b5dab;
+    box-shadow:0 0 15px #00eaff;
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Mobile */
+@media(max-width:600px){
+    .admin-box{
+        padding:25px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="admin-box">
+    <h2>Edit About Page Content</h2>
+
+    <textarea id="editAbout" placeholder="Enter About page content here..."></textarea>
+
+    <button onclick="saveContent()">Save Changes</button>
+
+    <div class="success" id="successMsg">✔ Content Updated Successfully!</div>
+
+    <div class="back-home">
+        <a href="admin.html">⟵ Back to Admin Panel</a>
+        <a href="about.html">View About Page</a>
+    </div>
+</div>
+
+<script>
+const textarea = document.getElementById("editAbout");
+const successMsg = document.getElementById("successMsg");
+
+// Load existing content
+textarea.value = localStorage.getItem("aboutContent") || "";
+
+function saveContent(){
+    localStorage.setItem("aboutContent", textarea.value);
+
+    successMsg.style.display = "block";
+
+    // Auto-hide success after 3 seconds
+    setTimeout(() => {
+        successMsg.style.display = "none";
+    }, 3000);
+}
+</script>
+
+</body>
+</html>

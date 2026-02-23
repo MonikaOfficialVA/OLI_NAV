@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Details – Olinsterg College</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Dark overlay background */
+body {
+    min-height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:#ffffff;
+    text-align:center;
+}
+
+/* Page title */
+h1 {
+    margin-top:30px;
+    font-size:36px;
+    color:#ffffff;
+    text-shadow: 0 0 12px #00c8ff, 0 0 20px #2d89ef;
+}
+
+/* Subtitle */
+p.subtitle {
+    color:#e6faff;
+    margin-bottom:30px;
+    font-size:16px;
+}
+
+/* Container for building cards */
+.container {
+    width:90%;
+    max-width:1100px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+    margin-bottom:40px;
+}
+
+/* Glassy neon cards */
+.card {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(15px);
+    border: 2px solid #00c8ff;
+    border-radius: 15px;
+    padding:25px 20px;
+    box-shadow: 0 0 30px rgba(0,200,255,0.6);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor:pointer;
+    text-align:left;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 45px #00eaff;
+    border-color: #00eaff;
+}
+
+/* Card headings */
+.card h2 {
+    color:#ffffff;
+    font-size:22px;
+    text-shadow: 0 0 10px #00c8ff;
+    margin-bottom:12px;
+}
+
+/* Card details */
+.card p {
+    color:#e6faff;
+    font-size:15px;
+    line-height:1.5;
+}
+
+/* Back button matching admin/contact style */
+.back {
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 25px;
+    background: rgba(0,0,0,0.6);
+    color:#ffffff;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:16px;
+    box-shadow:0 0 25px rgba(0,200,255,0.6);
+    transition:0.3s;
+}
+
+.back:hover {
+    background: rgba(0,0,0,0.8);
+    box-shadow:0 0 40px #00eaff;
+    color:#00eaff;
+}
+
+/* Footer */
+footer {
+    margin-top:auto;
+    padding:15px;
+    font-size:14px;
+    color:#ffffff;
+    text-shadow:0 0 10px #00c8ff;
+    text-align:center;
+}
+
+/* Responsive adjustments */
+@media(max-width:768px){
+    h1 { font-size:28px; }
+    .card { padding:20px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Olinsterg College – Building Details</h1>
+<p class="subtitle">Select a building to view quick information.</p>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Lobby</h2>
+        <p>• Welcome Screen / Display<br>
+           • Reception Desk<br>
+           • Directory Board<br>
+           • Mommy Apple
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Library</h2>
+        <p>• Books<br>
+           • Study Rooms<br>
+           • Computer Research Area<br>
+           • Silent Reading Zone
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Administration</h2>
+        <p>• Registrar’s Office<br>
+           • Accounting Office<br>
+           • Principal / Dean Office<br>
+           • Records & ID Processing
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Canteen</h2>
+        <p>• Menu<br>
+           • G-cash Payment
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Gymnasium</h2>
+        <p>• Basketball Court<br>
+           • Stage Area<br>
+           • Events & PE Activities<br>
+           • Training Rooms
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Clinic</h2>
+        <p>• Provide First Aid<br>
+           • Promotes Health Awareness<br>
+           • Treats Minor Injuries
+        </p>
+    </div>
+
+</div>
+
+<a class="back" href="user.html">⟵ Back to Dashboard</a>
+
+<footer>
+© 2026 Olinsterg College – School Digital Map
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Map – About</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+        url('olinpic.png') no-repeat center center fixed;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    padding:20px;
+}
+
+/* Main Container */
+.about-box{
+    width:800px;
+    max-width:95%;
+    background:rgba(0,0,0,0.6);
+    padding:50px 40px;
+    border-radius:20px;
+    backdrop-filter:blur(18px);
+    box-shadow:0 0 45px rgba(0,200,255,0.6);
+    animation:fadeIn 0.8s ease-in-out;
+}
+
+/* Title */
+.about-box h2{
+    text-align:center;
+    font-size:34px;
+    margin-bottom:30px;
+    text-shadow:0 0 15px #00c8ff;
+}
+
+/* Section Titles */
+.section-title{
+    font-size:20px;
+    margin-top:25px;
+    margin-bottom:10px;
+    color:#00eaff;
+    text-shadow:0 0 8px #00c8ff;
+}
+
+/* Content */
+.about-content{
+    font-size:16px;
+    line-height:1.8;
+    color:#e6faff;
+    text-align:justify;
+}
+
+/* Divider */
+hr{
+    border:none;
+    height:1px;
+    background:rgba(0,200,255,0.4);
+    margin:25px 0;
+}
+
+/* Back Button */
+.back-home{
+    margin-top:30px;
+    text-align:center;
+}
+
+.back-home a{
+    padding:12px 25px;
+    background:#2d89ef;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(45,137,239,0.6);
+}
+
+.back-home a:hover{
+    background:#1b5dab;
+    box-shadow:0 0 20px #00eaff;
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Mobile */
+@media(max-width:600px){
+    .about-box{
+        padding:30px 20px;
+    }
+    .about-box h2{
+        font-size:26px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="about-box">
+
+    <h2>About the QR Code Digital Map</h2>
+
+    <div class="about-content">
+        The QR Code-Based Digital School Map is designed to provide efficient and modern navigation within the campus.
+
+        By scanning QR codes placed in key locations, students, teachers, and visitors can instantly access interactive maps and detailed directions to classrooms, offices, laboratories, and other facilities.
+    </div>
+
+    <hr>
+
+    <div class="section-title">🎯 Mission</div>
+    <div class="about-content">
+        To enhance campus accessibility by providing a fast, accurate, and user-friendly navigation system using QR technology.
+    </div>
+
+    <div class="section-title">🌟 Vision</div>
+    <div class="about-content">
+        To become a fully digital and smart campus environment that improves efficiency, convenience, and overall campus experience.
+    </div>
+
+    <hr>
+
+    <div class="section-title">💻 System Information</div>
+    <div class="about-content">
+        System Name: QR Code Digital Map  
+        Platform: Web-Based Application  
+        Purpose: Campus Navigation & Information System  
+        Technology Used: HTML, CSS, JavaScript, Local Storage
+    </div>
+
+    <div class="back-home">
+        <a href="index.html">⟵ Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

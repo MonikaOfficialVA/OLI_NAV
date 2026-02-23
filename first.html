@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL MAP - Olinsterg College</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Dark overlay background */
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Page title */
+h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 12px #00c8ff, 0 0 25px #2d89ef;
+}
+
+/* Map image container with glassy border */
+.map-img {
+    width: 70vw;
+    max-width: 600px;
+    border-radius: 15px;
+    border: 3px solid #00c8ff;
+    box-shadow: 0 0 35px rgba(0,200,255,0.6);
+    backdrop-filter: blur(10px);
+    margin-bottom: 25px;
+}
+
+/* Back button */
+a.back-btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: 2px solid #00c8ff;
+    border-radius: 12px;
+    text-shadow: 0 0 12px #00c8ff, 0 0 20px #2d89ef;
+    transition: 0.3s;
+    box-shadow: 0 0 25px rgba(0,200,255,0.6);
+}
+
+a.back-btn:hover {
+    color: #00eaff;
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 0 40px #00eaff;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .map-img {
+        width: 90vw;
+    }
+    h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>ALL MAP</h1>
+<img src="map.jpg" alt="All Campus Map" class="map-img">
+
+<a class="back-btn" href="map.html">⟵ Back to Map</a>
+
+</body>
+</html>

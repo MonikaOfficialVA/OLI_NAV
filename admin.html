@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Map – Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+        url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header */
+header {
+    width: 95%;
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 25px 35px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 45px rgba(0,200,255,0.6);
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+/* Title + Logo */
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-title img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid #00c8ff;
+    box-shadow: 0 0 20px #00c8ff;
+}
+
+header h1 {
+    font-size: 28px;
+    text-shadow: 0 0 15px #00c8ff;
+}
+
+/* Navigation */
+nav a {
+    display: inline-block;
+    margin-left: 15px;
+    padding: 10px 20px;
+    background: rgba(0,200,255,0.25);
+    color: #00eaff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(0,200,255,0.4);
+}
+
+nav a:hover {
+    background: #00c8ff;
+    color: #001a33;
+    box-shadow: 0 0 30px #00eaff;
+}
+
+/* Main */
+main {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    padding: 70px 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Cards */
+.card {
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(15px);
+    padding: 35px 25px;
+    border-radius: 25px;
+    width: 260px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 0 35px rgba(0,200,255,0.5);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 0 60px #00eaff;
+    background: rgba(0,200,255,0.15);
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px #00c8ff;
+}
+
+.card p {
+    font-size: 15px;
+    color: #e0f7ff;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+    main {
+        padding: 40px 15px;
+    }
+
+    .card {
+        width: 90%;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">
+        <img src="3TB.jpg" alt="Logo">
+        <h1>Admin Dashboard</h1>
+    </div>
+    <nav>
+        <a href="user.html">User</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <div class="card" onclick="window.location.href='map2.html'">
+        <h2>UPDATE MAP</h2>
+        <p>Modify campus map & floor labels</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='details.html'">
+        <h2>BUILDING DETAILS</h2>
+        <p>Edit building info & floor descriptions</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='about2.html'">
+        <h2>UPDATE ABOUT</h2>
+        <p>Edit About page content</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='message.html'">
+        <h2>FEEDBACK</h2>
+        <p>View user feedback & messages</p>
+    </div>
+</main>
+
+<script>
+// Example logout function
+function logout(){
+    localStorage.removeItem("adminLoggedIn");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roof Deck – School Digital Map System</title>
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Dark overlay background */
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 12px #00c8ff, 0 0 20px #2d89ef;
+    padding: 20px 0;
+}
+
+/* Page Title */
+.page-title {
+    font-size: 32px;
+    text-shadow: 0 0 12px #00c8ff, 0 0 25px #2d89ef;
+    margin-bottom: 30px;
+    color: #ffffff;
+}
+
+/* Floor Image */
+.floor-pic {
+    width: 90%;
+    max-width: 900px;
+    border-radius: 15px;
+    border: 2px solid #00c8ff;
+    box-shadow: 0 0 35px rgba(0,200,255,0.6);
+    backdrop-filter: blur(10px);
+    margin-bottom: 30px;
+    transition: 0.3s;
+}
+
+.floor-pic:hover {
+    box-shadow: 0 0 50px #00eaff;
+}
+
+/* Back Button */
+.back-home {
+    margin: 20px 0;
+}
+
+.back-home a {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.6);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    border: 2px solid #00c8ff;
+    box-shadow: 0 0 25px rgba(0,200,255,0.6);
+    transition: 0.3s;
+}
+
+.back-home a:hover {
+    background: rgba(0,0,0,0.8);
+    color: #00eaff;
+    box-shadow: 0 0 40px #00eaff;
+}
+
+/* Footer */
+footer {
+    margin-top:auto;
+    padding:15px;
+    font-size:14px;
+    color:#ffffff;
+    text-shadow:0 0 12px #00c8ff;
+}
+
+/* Responsive */
+@media(max-width:768px) {
+    .page-title { font-size:28px; }
+    .floor-pic { width:95%; }
+}
+</style>
+</head>
+<body>
+
+<header>SCHOOL DIGITAL MAP SYSTEM</header>
+
+<div class="page-title">GROUND FLOOR</div>
+
+<!-- Floor Image -->
+<img src="ground.jpg" alt="Roof Deck" class="floor-pic">
+
+<!-- Back Button -->
+<div class="back-home">
+    <a href="click.html">⟵ Back to Campus Map</a>
+</div>
+
+<footer>
+© 2026 School Digital Map System
+</footer>
+
+</body>
+</html>

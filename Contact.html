@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact – School Digital Map</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Background with dark overlay */
+body{
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header */
+header{
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 0 0 12px #00c8ff;
+    padding: 25px 0;
+}
+
+/* Contact Container */
+.contact-container{
+    width:90%;
+    max-width:700px;
+    background: rgba(0, 0, 0, 0.6);
+    padding:40px;
+    margin:40px auto;
+    border: 2px solid #00c8ff;
+    border-radius:15px;
+    box-shadow: 0 0 30px rgba(0,200,255,0.6);
+    backdrop-filter: blur(15px);
+}
+
+/* Titles */
+.contact-container h2{
+    text-align:center;
+    color:#ffffff;
+    font-size:28px;
+    margin-bottom:15px;
+    text-shadow:0 0 10px #00c8ff;
+}
+
+.contact-container p{
+    text-align:center;
+    color:#e6faff;
+    margin-bottom:25px;
+}
+
+/* Form */
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+    color:#ffffff;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #00c8ff;
+    background:rgba(255,255,255,0.08);
+    color:#ffffff;
+    font-size:16px;
+    resize:none;
+    transition:0.3s;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder{
+    color:#bdefff;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+    outline:none;
+    border:1px solid #00eaff;
+    box-shadow:0 0 15px #00eaff;
+    background:rgba(255,255,255,0.12);
+}
+
+textarea{
+    height:130px;
+}
+
+/* Submit Button */
+.btn-send{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2d89ef;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    text-transform:uppercase;
+    box-shadow:0 0 20px #2d89ef;
+    transition:0.3s;
+}
+
+.btn-send:hover{
+    background:#1b5dab;
+    box-shadow:0 0 30px #00eaff;
+}
+
+/* Back Link */
+.back-home{
+    margin-top:20px;
+    text-align:center;
+}
+
+.back-home a{
+    color:#ffffff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.back-home a:hover{
+    color:#00eaff;
+    text-decoration:underline;
+}
+
+/* Info Box */
+.info-box{
+    background: rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:12px;
+    margin-top:30px;
+    border:1px solid #00c8ff;
+}
+
+.info-box h3{
+    color:#ffffff;
+    margin-bottom:10px;
+    text-shadow:0 0 8px #00c8ff;
+}
+
+.info-box p{
+    color:#e6faff;
+    margin-bottom:5px;
+}
+
+/* Confirmation */
+.confirmation{
+    display:none;
+    margin-top:20px;
+    text-align:center;
+    padding:15px;
+    border-radius:8px;
+    color:#ffffff;
+    box-shadow:0 0 15px #00c8ff;
+    background: rgba(0,200,255,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+SCHOOL DIGITAL MAP SYSTEM
+</header>
+
+<div class="contact-container">
+    <h2>CONTACT US</h2>
+    <p>For inquiries, feedback, or assistance, please send us a message.</p>
+
+    <form id="contactForm">
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Your Message</label>
+            <textarea id="message" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <button class="btn-send" type="submit">SEND MESSAGE</button>
+    </form>
+
+    <div class="confirmation" id="confirmation"></div>
+
+    <div class="back-home">
+        <a href="index.html">⟵ BACK TO HOME</a>
+    </div>
+
+    <div class="info-box">
+        <h3>Olinsterg College Main Office</h3>
+        <p><strong>Address:</strong> Olinsterg Campus, Lumingon Street</p>
+        <p><strong>Email:</strong> support@olinsterg.edu</p>
+        <p><strong>Phone:</strong> 0912-345-6789</p>
+        <p><strong>Office Hours:</strong> Mon–Fri | 8:00 AM – 5:00 PM</p>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById('contactForm');
+const confirmation = document.getElementById('confirmation');
+
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+
+    confirmation.style.display = 'block';
+    confirmation.innerHTML = `Thank you, <strong>${name}</strong>! Your message has been received.`;
+    
+    form.reset();
+});
+</script>
+
+</body>
+</html>
